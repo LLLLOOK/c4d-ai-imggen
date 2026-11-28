@@ -96,7 +96,11 @@ C4D 2026 的 Python 插件：中转站生图 + AB 对比 + 历史。UI 对标 C4
 ## 深入文档（细节一律在这，本文件不重复）
 | 文档 | 讲什么 |
 |---|---|
-| [README.md](README.md) | 装 / 跑 / 排障入口 / 目录 |
+| [README.md](README.md) | **对外首页（用户向）**：装 / 首次配置 / 出图流程 / 隐私 / FAQ / 英文段。改功能或版本时同步它 |
+| [docs/dev-notes.md](docs/dev-notes.md) | **开发向**：原 README 的技术内容——测试清单、接线表、排障入口、目录说明 |
+| [CHANGELOG.md](CHANGELOG.md) | 对外更新记录（发版时改；内部流水账仍在 `PROGRESS.md`） |
+| [tools/build_release.py](tools/build_release.py) | 一键打包给别人用的 zip。**默认输出到 `%USERPROFILE%\WorkBuddy\ai-imggen-dist`**，不能输出到本插件目录内——C4D 递归扫描 plugins，第二份 `.pyp` 会被重复注册 |
+| [tools/check_secrets.py](tools/check_secrets.py) | 提交前扫密钥。`config.json` 里有真实 Key，**永远不许进 git** |
 | [docs/c4d-api-reality.md](docs/c4d-api-reality.md) | **本 build API 现实**：缺哪些常量、坐标语义、键盘与悬停事件真相、ctypes 规则、绘制陷阱 |
 | [docs/ui-layout.md](docs/ui-layout.md) | 现役布局骨架、网格权重铁律、间距三层级 API、边框、ID 纪律、现役类 |
 | [docs/preview-viewer.md](docs/preview-viewer.md) | 大图查看器：缩放语义、滚轮吸附、平移夹框、对比模式、导航器、白边族根因 |
