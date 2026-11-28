@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>social preview</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1280px; height:640px; overflow:hidden; }
+  body {
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Segoe UI",sans-serif;
+    background:#080a0e; color:#f8fafc; position:relative;
+  }
+  .bg {
+    position:absolute; inset:0;
+    background:
+      radial-gradient(1000px 600px at 12% 0%, rgba(59,130,246,.35), transparent 62%),
+      radial-gradient(900px 600px at 96% 100%, rgba(251,146,60,.22), transparent 60%),
+      linear-gradient(135deg,#0a0d12,#111723 60%,#151b28);
+  }
+  .grid {
+    position:absolute; inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+                     linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size:48px 48px;
+  }
+  .wrap { position:relative; padding:64px 72px; height:100%; display:flex; flex-direction:column; }
+  .tag {
+    display:inline-flex; align-items:center; gap:10px; align-self:flex-start;
+    padding:8px 18px; border-radius:999px; font-size:15px; letter-spacing:2.4px;
+    color:#8ab4ff; background:rgba(59,130,246,.12); border:1px solid rgba(59,130,246,.5);
+  }
+  h1 { font-size:76px; line-height:1.12; letter-spacing:2px; margin-top:34px; }
+  h1 em { font-style:normal; background:linear-gradient(90deg,#7dd3fc,#818cf8 45%,#fb923c); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub { margin-top:20px; font-size:26px; color:#93a4bb; letter-spacing:.5px; }
+  .points { margin-top:38px; display:flex; gap:16px; }
+  .p { padding:14px 20px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09); font-size:18px; color:#c7d2e0; }
+  .p b { color:#7dd3fc; font-weight:600; }
+  .url { margin-top:auto; font-size:19px; color:#64748b; letter-spacing:.6px; }
+  .art { position:absolute; right:58px; bottom:58px; display:flex; align-items:center; gap:22px; }
+  .clay, .final { width:190px; height:190px; border-radius:18px; position:relative; }
+  .clay { background:#0b0e14; border:1px solid #334155; }
+  .clay svg { position:absolute; inset:0; margin:auto; }
+  .final { background:linear-gradient(135deg,#7dd3fc,#818cf8 50%,#fb923c); box-shadow:0 24px 60px rgba(129,140,248,.35); }
+  .arrow { width:54px; height:2px; background:#3f4c5f; position:relative; }
+  .arrow::after {
+    content:""; position:absolute; right:-2px; top:-7px; width:14px; height:14px;
+    border-right:2px solid #3f4c5f; border-top:2px solid #3f4c5f; transform:rotate(45deg);
+  }
+  .cap { position:absolute; bottom:16px; width:100%; text-align:center; font-size:12px; letter-spacing:2px; }
+  .clay .cap { color:#475569; }
+  .final .cap { color:rgba(8,10,14,.45); }
+</style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="grid"></div>
+  <div class="wrap">
+    <div class="tag">CINEMA 4D PLUGIN · MIT</div>
+    <h1>AI 生图<em>工作台</em></h1>
+    <div class="sub">白模垫图锁构图 · 场景 / 材质 / 光影分别参考 · AB 对比 · 历史留档</div>
+    <div class="points">
+      <div class="p"><b>6</b> 个角色化参考槽</div>
+      <div class="p">内置<b>提示词合同</b></div>
+      <div class="p">生成<b>不卡 C4D</b></div>
+    </div>
+    <div class="url">github.com/LLLLOOK/c4d-ai-imggen</div>
+  </div>
+  <div class="art">
+    <div class="clay">
+      <svg width="140" height="140" viewBox="0 0 140 140" fill="none">
+        <path d="M16 108 L46 44 L112 62 L126 112 Z" stroke="#94a3b8" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M46 44 L62 112 M112 62 L74 106" stroke="#475569" stroke-width="2"/>
+      </svg>
+      <div class="cap">CLAY</div>
+    </div>
+    <div class="arrow"></div>
+    <div class="final"><div class="cap">FINAL LOOK</div></div>
+  </div>
+</body>
+</html>
