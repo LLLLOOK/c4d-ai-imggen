@@ -22,7 +22,9 @@
 > 它需要你自己的 OpenAI 兼容中转站 / API Key（插件不自带、也不转卖额度）。
 
 <div align="center">
-  <img src="assets/workflow.svg" width="100%" alt="工作流：白模截图 → 拖进参考槽 → 写提示词 → 生成与对比">
+  <img src="assets/screenshot-main.png" width="100%" alt="AI 生图工作台界面：左边白模、右边 AI 出图，中间是可拖动的 AB 对比分割线，右侧是历史列表与六个参考槽">
+  <br>
+  <sub>一张真实使用中的截图：左边白模、右边 AI 出图，中间那条竖线可以拖动做 AB 对比</sub>
 </div>
 
 ## 目录
@@ -129,6 +131,10 @@ git clone https://github.com/LLLLOOK/c4d-ai-imggen.git ai_imggen
 保存后关闭设置窗即可。配置写在插件目录的 `config.json` 里，**只在本机**。
 
 ## 出图流程
+
+<div align="center">
+  <img src="assets/workflow.svg" width="100%" alt="工作流：白模截图 → 拖进参考槽 → 写提示词 → 生成与对比">
+</div>
 
 1. **把视口调成白模**（素模），截一张图，拖进第 1 个参考槽
    - 也可以在 C4D 里复制视图后，选中槽位点「粘贴」
