@@ -33,6 +33,9 @@ __pycache__/
 .vscode/
 .idea/
 
+# ---------- 本地小工具 ----------
+推送更新.bat
+
 # ---------- 系统 ----------
 Thumbs.db
 desktop.ini
