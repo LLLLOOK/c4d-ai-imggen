@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-label="工作流：白模截图 → 拖进参考槽 → 写一句提示词 → 生成与对比">
+  <defs>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#161b23"/>
+      <stop offset="1" stop-color="#11151c"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="0.5" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#fb923c"/>
+    </linearGradient>
+    <linearGradient id="final" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="0.5" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#fb923c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="250" rx="14" fill="#0b0e13"/>
+  <rect x="0" y="0" width="1200" height="3" rx="1.5" fill="url(#acc)" opacity="0.8"/>
+
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif">
+    <!-- 1 -->
+    <g>
+      <rect x="34" y="42" width="252" height="166" rx="12" fill="url(#card)" stroke="#2a3341"/>
+      <circle cx="62" cy="70" r="13" fill="#1d4ed8" fill-opacity="0.25" stroke="#3b82f6" stroke-opacity="0.7"/>
+      <text x="62" y="75" text-anchor="middle" font-size="12" fill="#93c5fd">1</text>
+      <text x="86" y="75" font-size="15.5" fill="#e2e8f0">视口调成白模</text>
+      <g stroke="#64748b" stroke-width="1.6" fill="none" stroke-linejoin="round">
+        <path d="M80 150 L108 100 L166 116 L180 164 Z"/>
+        <path d="M108 100 L124 164 M166 116 L132 150"/>
+      </g>
+      <text x="196" y="150" font-size="12" fill="#7b8a9f">截一张</text>
+      <text x="196" y="168" font-size="12" fill="#7b8a9f">素模图</text>
+    </g>
+
+    <path d="M294 125 L326 125" stroke="#3f4c5f" stroke-width="1.6"/>
+    <path d="M320 119 L328 125 L320 131" fill="none" stroke="#3f4c5f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- 2 -->
+    <g>
+      <rect x="336" y="42" width="252" height="166" rx="12" fill="url(#card)" stroke="#2a3341"/>
+      <circle cx="364" cy="70" r="13" fill="#1d4ed8" fill-opacity="0.25" stroke="#3b82f6" stroke-opacity="0.7"/>
+      <text x="364" y="75" text-anchor="middle" font-size="12" fill="#93c5fd">2</text>
+      <text x="388" y="75" font-size="15.5" fill="#e2e8f0">拖进参考槽</text>
+      <g>
+        <rect x="366" y="100" width="56" height="52" rx="6" fill="#0d1117" stroke="#3b82f6" stroke-width="1.4"/>
+        <text x="394" y="132" text-anchor="middle" font-size="11" fill="#93c5fd">白模</text>
+        <rect x="430" y="100" width="56" height="52" rx="6" fill="#0d1117" stroke="#334155"/>
+        <rect x="494" y="100" width="56" height="52" rx="6" fill="#0d1117" stroke="#334155"/>
+      </g>
+      <text x="366" y="180" font-size="12" fill="#7b8a9f">槽 1 白模 · 2 场景 · 3 材质 · 4 光影</text>
+    </g>
+
+    <path d="M596 125 L628 125" stroke="#3f4c5f" stroke-width="1.6"/>
+    <path d="M622 119 L630 125 L622 131" fill="none" stroke="#3f4c5f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- 3 -->
+    <g>
+      <rect x="638" y="42" width="252" height="166" rx="12" fill="url(#card)" stroke="#2a3341"/>
+      <circle cx="666" cy="70" r="13" fill="#1d4ed8" fill-opacity="0.25" stroke="#3b82f6" stroke-opacity="0.7"/>
+      <text x="666" y="75" text-anchor="middle" font-size="12" fill="#93c5fd">3</text>
+      <text x="690" y="75" font-size="15.5" fill="#e2e8f0">写一句提示词</text>
+      <rect x="666" y="96" width="196" height="62" rx="7" fill="#0d1117" stroke="#334155"/>
+      <text x="678" y="118" font-size="12.5" fill="#c7d2e0">米白背景，柔和自然光，</text>
+      <text x="678" y="138" font-size="12.5" fill="#c7d2e0">材质是磨砂玻璃</text>
+      <text x="666" y="180" font-size="12" fill="#7b8a9f">其余专业描述插件自动补</text>
+    </g>
+
+    <path d="M898 125 L930 125" stroke="#3f4c5f" stroke-width="1.6"/>
+    <path d="M924 119 L932 125 L924 131" fill="none" stroke="#3f4c5f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- 4 -->
+    <g>
+      <rect x="940" y="42" width="226" height="166" rx="12" fill="url(#card)" stroke="#2a3341"/>
+      <circle cx="968" cy="70" r="13" fill="#fb923c" fill-opacity="0.18" stroke="#fb923c" stroke-opacity="0.7"/>
+      <text x="968" y="75" text-anchor="middle" font-size="12" fill="#fdba74">4</text>
+      <text x="992" y="75" font-size="15.5" fill="#e2e8f0">生成 · 对比 · 留档</text>
+      <rect x="968" y="98" width="80" height="60" rx="6" fill="url(#final)" opacity="0.9"/>
+      <rect x="1056" y="98" width="80" height="60" rx="6" fill="url(#final)" opacity="0.55"/>
+      <text x="968" y="180" font-size="12" fill="#7b8a9f">AB 对比 / 回机位 / 历史记录</text>
+    </g>
+  </g>
+</svg>

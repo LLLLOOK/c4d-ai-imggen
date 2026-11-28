@@ -1,0 +1,9 @@
+{
+  "base_url": "https://your-relay.example.com",
+  "api_key": "sk-填你自己的Key",
+  "model": "",
+  "ratio": "自动",
+  "quality": "1K",
+  "count": 1,
+  "data_dir": ""
+}

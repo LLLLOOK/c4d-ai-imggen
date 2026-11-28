@@ -1,0 +1,177 @@
+# 从 preview.py 尾部删掉的独立大图窗（r320，2026-09-28 删）。它在插件里从来没有入口、走不到。
+# 现役大图是嵌在主面板里的 PreviewArea + NavPanelArea。要恢复这个窗：
+#   1) 把下面整段贴回 preview.py 末尾；
+#   2) MainDialog 里补回 _open_viewer / open_preview 与 self.preview_dlg = None；
+#   3) 第 28 行恢复 SUBID_VIEWER = 2（别把这个号派给别的窗口）。
+
+class PreviewDialog(gui.GeDialog):
+    def __init__(self, entries, index=0):
+        gui.GeDialog.__init__(self)
+        self.entries = entries if entries else [{}]
+        self.index = max(0, min(int(index), len(self.entries) - 1))
+        self.mode = 0
+        self.bmp_result = None
+        self.bmp_sent = None
+        self.zoom, self.off_x, self.off_y = None, 0.0, 0.0   # r209：None=自适应起步
+        self._dbl_state = "fit"
+        self.split = 0.5
+
+    def CreateLayout(self):
+        self.SetTitle("大图预览")
+        self.GroupBegin(3000, c4d.BFH_SCALEFIT, 8)
+        self.AddStaticText(ID_PREVIEW_TITLE, c4d.BFH_SCALEFIT, 0, 0, "", 0)
+        self.AddButton(ID_BTN_PREV, c4d.BFH_LEFT, 0, 0, "<")
+        self.AddButton(ID_BTN_NEXT, c4d.BFH_LEFT, 0, 0, ">")
+        self.AddComboBox(ID_COMBO_MODE, c4d.BFH_LEFT)
+        self.AddButton(ID_BTN_OPEN_RESULT, c4d.BFH_LEFT, 0, 0, "打开结果图")
+        self.AddButton(ID_BTN_OPEN_SENT, c4d.BFH_LEFT, 0, 0, "打开发送图")
+        self.AddButton(ID_BTN_OPEN_DIR, c4d.BFH_LEFT, 0, 0, "打开目录")
+        self.GroupEnd()
+        self.area = PreviewArea(self)
+        guihelp.attach_area(self, self.area, ID_PREVIEW_AREA,
+                            c4d.BFH_SCALEFIT | c4d.BFV_SCALEFIT, dbg2)
+        self.AddStaticText(ID_PREVIEW_STATUS, c4d.BFH_SCALEFIT, 0, 0, "", 0)
+        return True
+
+    def InitValues(self):
+        try:
+            self.FreeChildren(ID_COMBO_MODE)
+            for i, m in enumerate(MODES):
+                self.AddChild(ID_COMBO_MODE, i, m)
+            self.SetInt32(ID_COMBO_MODE, 0)
+        except Exception:
+            pass
+        self._load_entry()
+        self.update_status()
+        try:
+            self.SetTimer(300)      # r287：本窗此前**没有任何**补绘机制，见下面 Timer 的注释
+        except Exception as e:
+            dbg2("大图窗 SetTimer ERR %s: %s" % (type(e).__name__, e))
+        return True
+
+    # r287：尺寸看门狗（与主面板 `MainDialog.Timer` 同一套路，但**这个窗原来完全没有**：
+    # 只在缩放/切图那些动作里主动 `Redraw`，拉动窗口边缘后新露出来的条带一直挂着旧画面）。
+    # 状态一律用**类属性**兜默认值——离线 stub 的 `__getattr__` 对缺属性返回假函数，`getattr` 兜不住。
+    _sz_last = None
+    _sz_pending = False
+    _sz_chg_n = 0
+
+    def Timer(self, *args):
+        # r293：撤掉 r292 那份"开框后延时补绘"（方向猜错，真因是 `_draw_rect` 纵向没裁剪）。
+        try:
+            sig = "%dx%d" % (self.area.GetWidth(), self.area.GetHeight())
+        except Exception as e:
+            dbg2("大图窗取尺寸 ERR %s: %s" % (type(e).__name__, e))
+            return
+        if self._sz_last is None:
+            self._sz_last = sig
+        elif sig != self._sz_last:
+            old = self._sz_last
+            self._sz_last = sig
+            self._sz_pending = True
+            self._sz_chg_n += 1
+            if self._sz_chg_n <= 10:
+                dbg2("大图窗尺寸变化(%d) %s -> %s" % (self._sz_chg_n, old, sig))
+        elif self._sz_pending:
+            # 稳定一拍后才动手：拖拽途中每 300ms 都在变，逐拍重排会自己踩自己。
+            # r287 这里还调过 `LayoutChanged()`，r288 撤掉——那是"某个动态 group 结构变了"的通知，
+            # 不是整窗重绘（真机报 `TypeError: Required argument 'id'`）。整区补绘走 `PreviewArea.Sized`。
+            self._sz_pending = False
+            try:
+                self.area.Redraw()
+            except Exception as e:
+                dbg2("大图窗 area.Redraw ERR %s: %s" % (type(e).__name__, e))
+
+    def _entry(self):
+        return self.entries[self.index]
+
+    def _load_entry(self):
+        e = self._entry()
+        res = e.get("results") or []
+        self.bmp_result = self._load(res[0]) if res else None
+        sent = e.get("sent")
+        self.bmp_sent = self._load(sent) if sent else None
+        self.zoom, self.off_x, self.off_y = None, 0.0, 0.0   # r209：换图回到自适应
+        self._dbl_state = "fit"
+        self.split = 0.5
+        try:
+            self.SetString(ID_PREVIEW_TITLE, "%02d  %s  %s" % (
+                self.index + 1, e.get("time", ""), e.get("model", "")))
+        except Exception:
+            pass
+        try:
+            self.area.Redraw()
+        except Exception:
+            pass
+
+    def update_status(self):
+        try:
+            bmp = self.bmp_result or self.bmp_sent
+            area = getattr(self, "area", None)
+            if area is not None and bmp is not None:
+                eff = eff_scale(self, bmp, area.GetWidth(), area.GetHeight())
+            else:
+                eff = self.zoom if self.zoom is not None else 1.0
+            tag = "自适应" if self.zoom is None else "%d%%" % int(round(eff * 100))
+            self.SetString(ID_PREVIEW_STATUS,
+                           "滚轮缩放 拖动查看 双击切换100%%/自适应  %s" % tag)
+        except Exception:
+            pass
+
+    def _load(self, path):
+        try:
+            b = bitmaps.BaseBitmap()
+            b.InitWith(path)
+            if b.GetBw() > 0 and b.GetBh() > 0:
+                return b
+        except Exception:
+            pass
+        return None
+
+    def Command(self, id, msg):
+        if id == ID_BTN_PREV and self.index > 0:
+            self.index -= 1
+            self._load_entry()
+        elif id == ID_BTN_NEXT and self.index < len(self.entries) - 1:
+            self.index += 1
+            self._load_entry()
+        elif id == ID_COMBO_MODE:
+            self.mode = self.GetInt32(ID_COMBO_MODE)
+            try:
+                self.area.Redraw()
+            except Exception:
+                pass
+        elif id == ID_BTN_OPEN_RESULT:
+            self._open((self._entry().get("results") or [None])[0])
+        elif id == ID_BTN_OPEN_SENT:
+            self._open(self._entry().get("sent"))
+        elif id == ID_BTN_OPEN_DIR:
+            res = self._entry().get("results") or []
+            self._open(os.path.dirname(res[0]) if res else None)
+        return True
+
+    def _open(self, path):
+        if not path or not os.path.exists(path):
+            gui.MessageDialog("文件不存在：%s" % path)
+            return
+        try:
+            os.startfile(path)
+        except Exception as e:
+            gui.MessageDialog("打开失败：%s" % e)
+
+
+# 一起删掉的：PreviewDialog 用的控件 ID 与档位表（preview.py 原 67-74 行），
+# 以及只有它调的 _fit()（原 77-80 行）。恢复那个窗时把这些也贴回去：
+
+ID_PREVIEW_AREA = 3001
+ID_BTN_PREV, ID_BTN_NEXT = 3002, 3003
+ID_COMBO_MODE = 3004
+ID_BTN_OPEN_RESULT, ID_BTN_OPEN_SENT, ID_BTN_OPEN_DIR = 3005, 3006, 3007
+ID_PREVIEW_TITLE = 3008
+ID_PREVIEW_STATUS = 3009
+MODES = ["滑动对比", "只看结果", "只看发送"]
+
+def _fit(bw, bh, aw, ah):
+    s = min(float(aw) / bw, float(ah) / bh)
+    dw, dh = bw * s, bh * s
+    return (aw - dw) / 2.0, (ah - dh) / 2.0, dw, dh

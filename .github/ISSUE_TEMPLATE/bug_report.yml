@@ -1,0 +1,60 @@
+name: Bug 反馈
+description: 出错了 / 没反应 / 出图不对
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。填得越具体，定位越快。
+        **请先确认：已完全退出 C4D 再重开过**（插件不热重载）。
+  - type: input
+    id: c4d
+    attributes:
+      label: Cinema 4D 版本
+      placeholder: 例如 2027.0.0
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: 插件版本
+      description: 窗口标题里的 rNNN，或 Release 版本号
+      placeholder: 例如 r353 / v1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 哪一块出问题
+      options:
+        - 插件打不开 / 菜单没有条目
+        - 设置 / Key / 中转站
+        - 生图提交或轮询
+        - 参考图槽位
+        - 大图查看 / AB 对比
+        - 历史列表
+        - 保存目录 / 文件
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 现象与复现步骤
+      placeholder: |
+        1. 我点了 ...
+        2. 然后 ...
+        3. 结果 ...
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: debug.log 相关片段
+      description: 插件目录下的 debug.log。**提交前请删掉 api_key、sk-... 与你的提示词**
+      render: text
+  - type: textarea
+    id: shot
+    attributes:
+      label: 截图（可选）
+      description: 直接拖图片进来

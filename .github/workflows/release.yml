@@ -1,0 +1,51 @@
+name: build-release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "版本号（如 1.0.0）"
+        required: true
+        default: "1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 打包
+        shell: pwsh
+        run: |
+          $ver = if ($env:GITHUB_REF_NAME -like "v*") { $env:GITHUB_REF_NAME.Substring(1) } else { "${{ inputs.version }}" }
+          python tools/build_release.py --version $ver --out dist
+          # CI 里没有 C4D，产物直接放仓库的 dist/ 即可
+          Move-Item -Force dist\ai-imggen-c4d-v$ver.zip .
+          Move-Item -Force dist\ai-imggen-c4d-v$ver.zip.sha256 .
+
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-imggen-c4d
+          path: |
+            ai-imggen-c4d-v*.zip
+            ai-imggen-c4d-v*.zip.sha256
+
+      - name: 发布 Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ai-imggen-c4d-v*.zip
+            ai-imggen-c4d-v*.zip.sha256
+          generate_release_notes: true
