@@ -45,6 +45,23 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
+          name: AI 生图工作台 ${{ github.ref_name }}
+          body: |
+            在 Cinema 4D 里用白模和参考图生成产品效果图，支持 6 个角色化参考槽、A/B 对比、历史留档与机位还原。
+
+            ## 下载与安装
+
+            1. 下载 [插件压缩包](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/ai-imggen-c4d-${{ github.ref_name }}.zip) 并解压。
+            2. 把解压出的 `ai_imggen` **整个文件夹**放进 C4D 的 `plugins` 目录。
+            3. 完全退出并重开 Cinema 4D，在 `扩展` → `AI 生图` 中打开。
+
+            ## 使用要求
+
+            - Windows，Cinema 4D 2026 / 2027。
+            - 你自己的 OpenAI 兼容中转站地址和 API Key；压缩包不含生图额度。
+            - 生成提交后即由服务商计费，请先确认模型、数量与分辨率。
+
+            [完整使用说明](https://github.com/${{ github.repository }}/blob/${{ github.ref_name }}/README.md) · [更新记录](https://github.com/${{ github.repository }}/blob/${{ github.ref_name }}/CHANGELOG.md)
           files: |
             ai-imggen-c4d-v*.zip
             ai-imggen-c4d-v*.zip.sha256

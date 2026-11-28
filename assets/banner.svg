@@ -39,7 +39,7 @@
 
     <text x="72" y="146" font-size="58" font-weight="700" fill="#f8fafc" letter-spacing="1">AI 生图工作台</text>
     <text x="74" y="186" font-size="21" fill="#93a4bb" letter-spacing="0.3">AI Image Workbench for Cinema 4D</text>
-    <text x="74" y="221" font-size="15.5" fill="#7f8ea6">白模垫图锁构图 · 场景 / 材质 / 光影 分别参考 · AB 对比 · 历史留档</text>
+    <text x="74" y="221" font-size="15.5" fill="#7f8ea6">白模引导构图 · 场景 / 材质 / 光影 分别参考 · AB 对比 · 历史留档</text>
 
     <g font-size="12.5" fill="#9fb0c6">
       <rect x="74" y="246" width="104" height="26" rx="13" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.1"/>
